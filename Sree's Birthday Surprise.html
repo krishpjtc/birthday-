@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sree! ❤️</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dreamyDark: '#0f051d',
+                        dreamyPurple: '#1a0b1e',
+                        neonPink: '#ff69b4',
+                        deepPink: '#ff1493',
+                        softPurple: '#8a2be2',
+                        glowPink: '#ff85c0'
+                    },
+                    fontFamily: {
+                        cursive: ['"Great Vibes"', '"Dancing Script"', 'cursive'],
+                        body: ['"Nunito"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Keyframe Animations & Effects */
+        body {
+            background: linear-gradient(135deg, #0f051d 0%, #1a0b1e 50%, #090212 100%);
+            color: #f3e8ff;
+            overflow-x: hidden;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 105, 180, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(255, 20, 147, 0.2),
+                        inset 0 0 20px rgba(255, 105, 180, 0.08);
+            transition: all 0.5s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 105, 180, 0.5);
+            box-shadow: 0 12px 48px 0 rgba(255, 20, 147, 0.35),
+                        0 0 20px rgba(255, 105, 180, 0.2);
+            transform: translateY(-4px);
+        }
+
+        /* Candle Flame Flickering */
+        .flame {
+            transform-origin: center bottom;
+            animation: flicker 1.2s infinite ease-in-out alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); opacity: 0.9; filter: drop-shadow(0 0 6px #ff9900); }
+            20% { transform: scale(1.15) rotate(3deg); opacity: 1; filter: drop-shadow(0 0 10px #ff1493); }
+            40% { transform: scale(0.95) rotate(-1deg); opacity: 0.85; filter: drop-shadow(0 0 4px #ff9900); }
+            60% { transform: scale(1.1) rotate(2deg); opacity: 1; filter: drop-shadow(0 0 8px #ff69b4); }
+            80% { transform: scale(0.98) rotate(-2deg); opacity: 0.9; }
+            100% { transform: scale(1.15) rotate(2deg); opacity: 1; filter: drop-shadow(0 0 12px #ff1493); }
+        }
+
+        .smoke {
+            opacity: 0;
+            transform-origin: center bottom;
+        }
+
+        .blown-out .flame {
+            display: none !important;
+        }
+
+        .blown-out .smoke {
+            animation: riseSmoke 2.5s forwards ease-out;
+        }
+
+        @keyframes riseSmoke {
+            0% { opacity: 0.8; transform: translateY(0) scaleX(1); }
+            50% { opacity: 0.5; transform: translateY(-20px) scaleX(2); }
+            100% { opacity: 0; transform: translateY(-40px) scaleX(3); }
+        }
+
+        /* Glow Text Effect & Shimmer */
+        .glow-text {
+            text-shadow: 0 0 12px rgba(255, 105, 180, 0.8), 0 0 24px rgba(255, 20, 147, 0.6);
+        }
+
+        .text-shimmer {
+            background: linear-gradient(90deg, #f3e8ff 0%, #ff69b4 50%, #f3e8ff 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Staggered Line Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger Delay Utility for Paragraphs and Wish Cards */
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active .stagger-item:nth-child(1) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
+        .reveal.active .stagger-item:nth-child(2) { transition-delay: 0.35s; opacity: 1; transform: translateY(0); }
+        .reveal.active .stagger-item:nth-child(3) { transition-delay: 0.55s; opacity: 1; transform: translateY(0); }
+        .reveal.active .stagger-item:nth-child(4) { transition-delay: 0.75s; opacity: 1; transform: translateY(0); }
+        .reveal.active .stagger-item:nth-child(5) { transition-delay: 0.95s; opacity: 1; transform: translateY(0); }
+        .reveal.active .stagger-item:nth-child(6) { transition-delay: 1.15s; opacity: 1; transform: translateY(0); }
+        .reveal.active .stagger-item:nth-child(7) { transition-delay: 1.35s; opacity: 1; transform: translateY(0); }
+
+        /* Heartbeat Pulse for Final Section Icon */
+        @keyframes subtleHeartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.18); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.12); }
+            70% { transform: scale(1); }
+        }
+
+        .pulse-heart {
+            animation: subtleHeartbeat 2.5s infinite ease-in-out;
+        }
+
+        @keyframes floatBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: floatBounce 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen text-slate-100 selection:bg-pink-500 selection:text-white">
+
+    <!-- Canvas for Floating Hearts & Star Sparkles Background -->
+    <canvas id="particleCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Floating Audio Control Button -->
+    <div class="fixed top-5 right-5 z-50 flex items-center gap-2">
+        <button id="musicToggle" class="bg-pink-900/40 hover:bg-pink-800/60 border border-pink-500/40 text-pink-200 p-3 rounded-full backdrop-blur-md shadow-lg transition-all duration-300 flex items-center justify-center w-12 h-12">
+            <i id="musicIcon" class="fa-solid fa-music text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Main Single Continuous Scroll Container -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 py-8 space-y-24 md:space-y-32">
+
+        <!-- SECTION 1: Birthday Welcome & Interactive Cake -->
+        <section id="welcome" class="min-h-screen flex flex-col justify-center items-center text-center pt-8">
+            <div class="reveal active space-y-6">
+                <!-- Heading -->
+                <h1 class="font-cursive text-5xl sm:text-6xl md:text-7xl font-bold text-pink-300 glow-text leading-tight">
+                    Happy Birthday, Sree! ❤️
+                </h1>
+
+                <!-- Message -->
+                <p class="text-lg sm:text-xl text-purple-200 max-w-lg mx-auto font-light leading-relaxed px-4">
+                    Today is all about you — someone who holds a very special place in my life.
+                </p>
+
+                <!-- Interactive Birthday Cake -->
+                <div class="py-8 flex flex-col items-center justify-center">
+                    <div id="cakeContainer" class="cursor-pointer group relative transform transition-transform hover:scale-105 active:scale-95 duration-300 select-none">
+                        <!-- SVG Cake Graphics -->
+                        <svg width="240" height="240" viewBox="0 0 200 200" class="drop-shadow-[0_10px_20px_rgba(255,20,147,0.3)]">
+                            <!-- Cake Base Stand -->
+                            <ellipse cx="100" cy="180" rx="80" ry="12" fill="#4a154b" opacity="0.6"/>
+                            <path d="M 30 178 Q 100 190 170 178 L 165 184 Q 100 196 35 184 Z" fill="#2d0b31" />
+                            
+                            <!-- Tier 1 (Bottom Layer) -->
+                            <path d="M 40 130 Q 100 145 160 130 L 160 170 Q 100 185 40 170 Z" fill="#8a2be2" />
+                            <path d="M 40 130 Q 100 145 160 130 L 160 140 Q 100 155 40 140 Z" fill="#9932cc" />
+                            <!-- Decorative Cream Drips Bottom -->
+                            <path d="M 40 130 Q 55 145 70 135 Q 85 148 100 135 Q 115 148 130 135 Q 145 148 160 130 Q 100 142 40 130 Z" fill="#ff69b4" />
+
+                            <!-- Tier 2 (Middle Layer) -->
+                            <path d="M 55 90 Q 100 102 145 90 L 145 130 Q 100 142 55 130 Z" fill="#ff1493" />
+                            <path d="M 55 90 Q 100 102 145 90 L 145 98 Q 100 110 55 98 Z" fill="#ff69b4" />
+                            <!-- Frosting Swirls Tier 2 -->
+                            <path d="M 55 90 Q 70 102 85 93 Q 100 105 115 93 Q 130 105 145 90 Q 100 100 55 90 Z" fill="#fff0f5" />
+
+                            <!-- Tier 3 (Top Layer) -->
+                            <path d="M 70 55 Q 100 65 130 55 L 130 90 Q 100 100 70 90 Z" fill="#fff0f5" />
+                            <path d="M 70 55 Q 100 65 130 55 L 130 62 Q 100 72 70 62 Z" fill="#ffb6c1" />
+                            <!-- Decorative Top Sprinkles -->
+                            <circle cx="85" cy="70" r="2" fill="#ff1493"/>
+                            <circle cx="100" cy="75" r="2" fill="#8a2be2"/>
+                            <circle cx="115" cy="70" r="2" fill="#ff69b4"/>
+
+                            <!-- Candle 1 (Left) -->
+                            <g class="candle-group" id="candle1">
+                                <rect x="80" y="32" width="6" height="24" rx="2" fill="#ffe4e1"/>
+                                <line x1="83" y1="28" x2="83" y2="32" stroke="#333" stroke-width="1.5"/>
+                                <!-- Smoke -->
+                                <path class="smoke" d="M 83 25 Q 78 15 85 5" stroke="#ccc" stroke-width="2" fill="none" />
+                                <!-- Flame -->
+                                <g class="flame">
+                                    <ellipse cx="83" cy="23" rx="4" ry="7" fill="#ff9900"/>
+                                    <ellipse cx="83" cy="24" rx="2" ry="4" fill="#ffff00"/>
+                                </g>
+                            </g>
+
+                            <!-- Candle 2 (Center) -->
+                            <g class="candle-group" id="candle2">
+                                <rect x="97" y="27" width="6" height="28" rx="2" fill="#ffe4e1"/>
+                                <line x1="100" y1="23" x2="100" y2="27" stroke="#333" stroke-width="1.5"/>
+                                <!-- Smoke -->
+                                <path class="smoke" d="M 100 20 Q 95 10 102 0" stroke="#ccc" stroke-width="2" fill="none" />
+                                <!-- Flame -->
+                                <g class="flame">
+                                    <ellipse cx="100" cy="18" rx="4.5" ry="8" fill="#ff9900"/>
+                                    <ellipse cx="100" cy="19" rx="2" ry="4.5" fill="#ffff00"/>
+                                </g>
+                            </g>
+
+                            <!-- Candle 3 (Right) -->
+                            <g class="candle-group" id="candle3">
+                                <rect x="114" y="32" width="6" height="24" rx="2" fill="#ffe4e1"/>
+                                <line x1="117" y1="28" x2="117" y2="32" stroke="#333" stroke-width="1.5"/>
+                                <!-- Smoke -->
+                                <path class="smoke" d="M 117 25 Q 122 15 115 5" stroke="#ccc" stroke-width="2" fill="none" />
+                                <!-- Flame -->
+                                <g class="flame">
+                                    <ellipse cx="117" cy="23" rx="4" ry="7" fill="#ff9900"/>
+                                    <ellipse cx="117" cy="24" rx="2" ry="4" fill="#ffff00"/>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Instruction Text -->
+                    <p id="cakeInstruction" class="text-sm sm:text-base text-pink-300/90 mt-4 italic animate-pulse">
+                        "Make a wish, then tap the cake to blow out the candles 🕯️"
+                    </p>
+                </div>
+
+                <!-- Scroll Down Button -->
+                <div class="pt-4">
+                    <a href="#message" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold shadow-lg shadow-pink-500/30 hover:shadow-pink-500/50 hover:scale-105 active:scale-95 transition-all duration-300 animate-float">
+                        <span>Open your surprise</span>
+                        <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 2: A Little Message From Me 💌 -->
+        <section id="message" class="min-h-screen flex items-center justify-center py-12">
+            <div class="reveal glass-card p-6 sm:p-10 rounded-3xl w-full space-y-6 text-center">
+                <!-- Heading -->
+                <div class="inline-block p-3 rounded-full bg-pink-500/10 border border-pink-500/20 mb-2">
+                    <span class="text-2xl inline-block pulse-heart">💌</span>
+                </div>
+                <h2 class="font-cursive text-4xl sm:text-5xl text-pink-300 glow-text">
+                    You are special, Sree ❤️
+                </h2>
+
+                <!-- Message with Sentence-by-Sentence Stagger -->
+                <div class="text-base sm:text-lg text-purple-100/90 space-y-4 font-light leading-relaxed text-left sm:text-center">
+                    <p class="stagger-item">
+                        You know, not everyone we meet in life becomes someone special.
+                    </p>
+                    <p class="stagger-item">
+                        Some people just come into our lives, but a few become a part of our everyday thoughts, our happiness and our little world.
+                    </p>
+                    <p class="stagger-item font-semibold text-pink-200 text-shimmer">
+                        For me, you're one of those rare people.
+                    </p>
+                    <p class="stagger-item">
+                        I love the comfort of being myself around you, sharing random things, talking about silly stuff and knowing I have someone I can count on.
+                    </p>
+                    <p class="stagger-item text-pink-300 font-medium">
+                        You may be my best friend, but the place you have in my heart is that of a sister.
+                    </p>
+                    <p class="stagger-item pt-2 italic text-purple-200">
+                        I'm genuinely thankful that I got to know you. ❤️
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 3: My Wishes For You 🌷 -->
+        <section id="wishes" class="min-h-screen flex items-center justify-center py-12">
+            <div class="reveal glass-card p-6 sm:p-10 rounded-3xl w-full space-y-8 text-center">
+                <!-- Heading -->
+                <div class="inline-block p-3 rounded-full bg-purple-500/10 border border-purple-500/20 mb-2">
+                    <span class="text-2xl inline-block hover:rotate-12 transition-transform duration-300">🌷</span>
+                </div>
+                <h2 class="font-cursive text-4xl sm:text-5xl text-purple-300 glow-text">
+                    A few wishes for you...
+                </h2>
+
+                <!-- Animated Interactive Quote Cards -->
+                <div class="space-y-4 text-left max-w-lg mx-auto">
+                    <div class="stagger-item group flex items-start gap-3 p-4 rounded-2xl bg-white/5 border border-pink-500/15 hover:border-pink-500/40 hover:bg-white/10 transition-all duration-300 hover:scale-[1.02]">
+                        <span class="text-pink-400 text-lg mt-0.5 group-hover:scale-125 transition-transform duration-300">✨</span>
+                        <p class="text-purple-100/90 text-base sm:text-lg">
+                            I wish you a life full of happiness, not just temporary smiles.
+                        </p>
+                    </div>
+
+                    <div class="stagger-item group flex items-start gap-3 p-4 rounded-2xl bg-white/5 border border-pink-500/15 hover:border-pink-500/40 hover:bg-white/10 transition-all duration-300 hover:scale-[1.02]">
+                        <span class="text-pink-400 text-lg mt-0.5 group-hover:scale-125 transition-transform duration-300">🌟</span>
+                        <p class="text-purple-100/90 text-base sm:text-lg">
+                            I wish you achieve everything you've ever dreamed of.
+                        </p>
+                    </div>
+
+                    <div class="stagger-item group flex items-start gap-3 p-4 rounded-2xl bg-white/5 border border-pink-500/15 hover:border-pink-500/40 hover:bg-white/10 transition-all duration-300 hover:scale-[1.02]">
+                        <span class="text-pink-400 text-lg mt-0.5 group-hover:scale-125 transition-transform duration-300">🌸</span>
+                        <p class="text-purple-100/90 text-base sm:text-lg">
+                            I wish you never have to hide your sadness behind a smile.
+                        </p>
+                    </div>
+
+                    <div class="stagger-item group flex items-start gap-3 p-4 rounded-2xl bg-white/5 border border-pink-500/15 hover:border-pink-500/40 hover:bg-white/10 transition-all duration-300 hover:scale-[1.02]">
+                        <span class="text-pink-400 text-lg mt-0.5 group-hover:scale-125 transition-transform duration-300">💖</span>
+                        <p class="text-purple-100/90 text-base sm:text-lg">
+                            I wish you always find people who understand your silence, respect your feelings and appreciate the person you are.
+                        </p>
+                    </div>
+
+                    <div class="stagger-item group flex items-start gap-3 p-4 rounded-2xl bg-white/5 border border-pink-500/15 hover:border-pink-500/40 hover:bg-white/10 transition-all duration-300 hover:scale-[1.02]">
+                        <span class="text-pink-400 text-lg mt-0.5 group-hover:scale-125 transition-transform duration-300">👑</span>
+                        <p class="text-purple-100/90 text-base sm:text-lg">
+                            And most importantly, I wish you never forget how special you are.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Ending -->
+                <p class="stagger-item text-lg sm:text-xl font-semibold text-pink-300 pt-4 border-t border-pink-500/20 text-shimmer">
+                    You deserve all the happiness, Sree. Not just today, but every single day. ❤️
+                </p>
+            </div>
+        </section>
+
+
+        <!-- SECTION 4: A Few Words From My Heart ❤️ -->
+        <section id="heart" class="min-h-screen flex items-center justify-center py-12 pb-24">
+            <div class="reveal glass-card p-6 sm:p-10 rounded-3xl w-full space-y-6 text-left relative overflow-hidden">
+                <div class="text-center">
+                    <div class="inline-block p-3 rounded-full bg-pink-500/10 border border-pink-500/20 mb-2">
+                        <span class="text-3xl inline-block pulse-heart text-pink-400">❤️</span>
+                    </div>
+                    <h2 class="font-cursive text-4xl sm:text-5xl text-pink-300 glow-text">
+                        Dear Sree...
+                    </h2>
+                </div>
+
+                <!-- Message with Sentence-by-Sentence Stagger -->
+                <div class="text-base sm:text-lg text-purple-100/90 space-y-4 font-light leading-relaxed">
+                    <p class="stagger-item">
+                        Whatever happens in life, you'll always be my dear sister and one of my closest friends.
+                    </p>
+                    <p class="stagger-item">
+                        Recently, I've started realizing that I'm quite emotionally sensitive, especially when it comes to people I care about. Sometimes, because of those emotions, I end up making decisions without thinking things through properly.
+                    </p>
+                    <p class="stagger-item">
+                        I believe everyone needs someone with whom they can share everything, especially during their difficult times. For me, you're that person. You're someone with whom I feel comfortable sharing my thoughts, feelings and even the things I can't easily tell others.
+                    </p>
+                    <p class="stagger-item">
+                        I know there might have been times when my words or actions hurt you or made you sad. If I've ever made you feel that way, I'm genuinely sorry. I never intended to hurt you.
+                    </p>
+                    <p class="stagger-item">
+                        Life will definitely bring us many ups and downs, and things may not always go as we expect. But whatever happens, I want you to know that you'll always have a special place in my heart.
+                    </p>
+                    <p class="stagger-item text-pink-300 font-semibold pt-2 text-shimmer">
+                        Once again, Happy Birthday, dear sis! ❤️
+                    </p>
+                    <p class="stagger-item italic text-purple-200">
+                        Stay happy, keep smiling and never stop being the wonderful person you are.
+                    </p>
+                </div>
+
+                <!-- Final Signature (EXACT SIGNATURE PRESERVED) -->
+                <div class="stagger-item pt-8 text-right border-t border-pink-500/20">
+                    <p class="font-cursive text-3xl sm:text-4xl text-pink-300 font-bold tracking-wide glow-text">
+                        — Little Krish ❤️
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Back to Top Button -->
+    <button id="scrollTopBtn" class="fixed bottom-6 right-6 z-40 bg-pink-600/80 hover:bg-pink-500 text-white p-3.5 rounded-full shadow-lg backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 hover:scale-110 active:scale-95">
+        <i class="fa-solid fa-arrow-up text-lg"></i>
+    </button>
+
+    <!-- JavaScript Engine -->
+    <script>
+        /* ----------------------------------------------------
+           1. Dynamic Ambient Canvas (Floating Hearts & Stars)
+        ---------------------------------------------------- */
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        const particleCount = 45;
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + Math.random() * 100;
+                this.size = Math.random() * 14 + 6;
+                this.speedY = Math.random() * 1.2 + 0.4;
+                this.speedX = Math.random() * 0.6 - 0.3;
+                this.opacity = Math.random() * 0.6 + 0.2;
+                this.type = Math.random() > 0.4 ? 'heart' : 'star';
+                this.color = Math.random() > 0.5 ? '#ff69b4' : '#8a2be2';
+                this.pulse = Math.random() * 0.05;
+            }
+
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                this.opacity += Math.sin(Date.now() * 0.003) * this.pulse;
+
+                if (this.y < -30) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, Math.min(1, this.opacity));
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+
+                if (this.type === 'heart') {
+                    // Draw Heart Path
+                    ctx.beginPath();
+                    const topCurveHeight = this.size * 0.3;
+                    ctx.moveTo(this.x, this.y + topCurveHeight);
+                    ctx.bezierCurveTo(
+                        this.x, this.y, 
+                        this.x - this.size / 2, this.y, 
+                        this.x - this.size / 2, this.y + topCurveHeight
+                    );
+                    ctx.bezierCurveTo(
+                        this.x - this.size / 2, this.y + (this.size + topCurveHeight) / 2, 
+                        this.x, this.y + this.size, 
+                        this.x, this.y + this.size
+                    );
+                    ctx.bezierCurveTo(
+                        this.x, this.y + (this.size + topCurveHeight) / 2, 
+                        this.x + this.size / 2, this.y + topCurveHeight, 
+                        this.x + this.size / 2, this.y
+                    );
+                    ctx.bezierCurveTo(
+                        this.x + this.size / 2, this.y, 
+                        this.x, this.y, 
+                        this.x, this.y + topCurveHeight
+                    );
+                    ctx.closePath();
+                    ctx.fill();
+                } else {
+                    // Draw Star/Sparkle Point
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size / 4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+
+        /* ----------------------------------------------------
+           2. Scroll Reveal Observer (Smooth Animations)
+        ---------------------------------------------------- */
+        const reveals = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        reveals.forEach(el => revealObserver.observe(el));
+
+
+        /* ----------------------------------------------------
+           3. Web Audio API Synthesis (Chime Sound Engine)
+        ---------------------------------------------------- */
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        // Play pleasant birthday chime tone sequence
+        function playChimeSound() {
+            try {
+                const ctx = getAudioContext();
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, index) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + index * 0.12);
+                    
+                    gain.gain.setValueAtTime(0, ctx.currentTime + index * 0.12);
+                    gain.gain.linearRampToValueAtTime(0.2, ctx.currentTime + index * 0.12 + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + index * 0.12 + 0.8);
+                    
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc.start(ctx.currentTime + index * 0.12);
+                    osc.stop(ctx.currentTime + index * 0.12 + 0.85);
+                });
+            } catch(e) {
+                console.log('Web Audio context blocked until interaction');
+            }
+        }
+
+        // Ambient Synth Melody Generator (Soft loopable background audio fallback)
+        let bgSynthInterval = null;
+        let isSynthPlaying = false;
+
+        function startAmbientMelody() {
+            if (isSynthPlaying) return;
+            isSynthPlaying = true;
+            const chords = [
+                [261.63, 329.63, 392.00], // C maj
+                [220.00, 261.63, 329.63], // A min
+                [174.61, 220.00, 261.63], // F maj
+                [196.00, 246.94, 293.66]  // G maj
+            ];
+            let chordIdx = 0;
+
+            bgSynthInterval = setInterval(() => {
+                if (!isSynthPlaying) return;
+                try {
+                    const ctx = getAudioContext();
+                    const currentChord = chords[chordIdx];
+                    currentChord.forEach(freq => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                        
+                        gain.gain.setValueAtTime(0, ctx.currentTime);
+                        gain.gain.linearRampToValueAtTime(0.04, ctx.currentTime + 0.5);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 3.5);
+                        
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        
+                        osc.start(ctx.currentTime);
+                        osc.stop(ctx.currentTime + 3.6);
+                    });
+                    chordIdx = (chordIdx + 1) % chords.length;
+                } catch(e){}
+            }, 3500);
+        }
+
+        function stopAmbientMelody() {
+            isSynthPlaying = false;
+            if (bgSynthInterval) clearInterval(bgSynthInterval);
+        }
+
+
+        /* ----------------------------------------------------
+           4. Interactive Birthday Cake Candle Blowout
+        ---------------------------------------------------- */
+        const cakeContainer = document.getElementById('cakeContainer');
+        const cakeInstruction = document.getElementById('cakeInstruction');
+        let candlesBlownOut = false;
+
+        cakeContainer.addEventListener('click', () => {
+            if (candlesBlownOut) return;
+            candlesBlownOut = true;
+
+            // Blowout animation styling
+            cakeContainer.classList.add('blown-out');
+            
+            // Audio Chime trigger
+            playChimeSound();
+
+            // Update instruction text
+            cakeInstruction.textContent = "Your wish is registered! ❤️ Scroll down for your surprise ✨";
+            cakeInstruction.classList.remove('animate-pulse');
+            cakeInstruction.classList.add('text-pink-400', 'font-semibold', 'text-shimmer');
+
+            // Burst extra celebratory floating hearts & sparkles from cake center
+            const rect = cakeContainer.getBoundingClientRect();
+            for (let i = 0; i < 35; i++) {
+                const burstHeart = new Particle();
+                burstHeart.x = rect.left + rect.width / 2 + (Math.random() * 80 - 40);
+                burstHeart.y = rect.top + rect.height / 2;
+                burstHeart.speedY = Math.random() * 4 + 2;
+                burstHeart.speedX = Math.random() * 6 - 3;
+                burstHeart.color = Math.random() > 0.5 ? '#ff1493' : '#ffd700';
+                particles.push(burstHeart);
+            }
+        });
+
+
+        /* ----------------------------------------------------
+           5. Floating Music Button Controller
+        ---------------------------------------------------- */
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+        let musicPlaying = false;
+
+        musicToggle.addEventListener('click', () => {
+            getAudioContext();
+            if (!musicPlaying) {
+                musicPlaying = true;
+                musicIcon.classList.remove('fa-music');
+                musicIcon.classList.add('fa-pause');
+                musicToggle.classList.add('ring-2', 'ring-pink-400', 'bg-pink-700/60');
+                startAmbientMelody();
+            } else {
+                musicPlaying = false;
+                musicIcon.classList.remove('fa-pause');
+                musicIcon.classList.add('fa-music');
+                musicToggle.classList.remove('ring-2', 'ring-pink-400', 'bg-pink-700/60');
+                stopAmbientMelody();
+            }
+        });
+
+
+        /* ----------------------------------------------------
+           6. Back to Top Button Logic
+        ---------------------------------------------------- */
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                scrollTopBtn.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                scrollTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
+                scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
