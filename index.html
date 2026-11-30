@@ -123,9 +123,15 @@ padding:1.4rem 1.3rem;text-align:left;font-family:var(--serif);font-weight:500;f
 .letter.show{display:block;animation:pop .6s both}
 .letter p{margin-bottom:.7em} .sig{text-align:right;font-style:italic;font-size:1.15em;color:#b0337a}
 
-.chat.scroll{width:min(100%,430px);max-height:70vh;overflow:auto;padding:2px 2px 8px;scroll-behavior:smooth;cursor:pointer}
+.chat.scroll{width:min(100%,430px);max-height:62vh;overflow:auto;padding:2px 2px 8px;scroll-behavior:smooth;cursor:pointer}
 .chat.scroll .msg{max-width:94%;font-weight:600;font-size:clamp(.9rem,3.4vw,1.02rem);line-height:1.5}
 .msg.sig{align-self:flex-end;background:#ffd1e6;font-style:italic;border-radius:18px 18px 4px 18px;color:#b0337a}
+.msg.v{background:#e9d3ff}
+.msg.sig.v{background:#d9bcff;color:#5a2a9a;align-self:flex-end}
+.msg.sep{align-self:center;background:none;color:var(--lilac);font-size:.9rem;padding:.2rem .4rem;box-shadow:none}
+.msg.p1{background:#e9d3ff}.msg.p1.sig{background:#d9bcff;color:#5a2a9a}
+.msg.p2{background:#fff1c2}.msg.p2.sig{background:#ffe08a;color:#8a5a00}
+.msg.p3{background:#d4f5e4}.msg.p3.sig{background:#a9ebc9;color:#146a45}
 /* P6 */
 .teddy{font-size:clamp(5rem,26vw,9rem);animation:wave 1.6s ease-in-out infinite;filter:drop-shadow(0 0 25px #ffb6dc)}
 @keyframes wave{25%{transform:rotate(-8deg) translateY(-6px)}75%{transform:rotate(8deg) translateY(-6px)}}
@@ -179,7 +185,7 @@ padding:1.4rem 1.3rem;text-align:left;font-family:var(--serif);font-weight:500;f
   <h1>It's your birthday kiddd 🎂</h1>
   <p class="big">yayyyyyyyy!!!</p>
   <p style="font-size:2.2rem">🎈 🎉 ✨ 🎁</p>
-  <button class="btn" data-next="3">Show me the cake 🎂</button>
+  <p class="sub" style="animation:bob 1.2s ease-in-out infinite">👆 Tap anywhere to see the cake 🎂</p>
 </section>
 
 <!-- PAGE 3: CAKE -->
@@ -372,13 +378,36 @@ const LETTER=[
 "Once again, Happiest Birthday, dear sis!! 🎂🎉🥳❤️",
 "Stay happy, keep smiling and always be the wonderful person you are! 🌸✨😘❤️",
 "— Little Krish ❤️"];
+const VARSHA=[
+"Hai sreekutty",
+"Love you soo much 💕",
+"Wishing you a very happy birthday 🎂🎁",
+"Maybe you don't know how much you mean to me but YOU ARE MY FAVOURITE PERSON kuttaa. Wishing you a very adipolli year ahead.",
+"With love 😚 Varshaa"];
+const RUBY=[
+"Happy birthday to my favorite human!",
+"You are someone who finds happiness in the smallest things and makes life a little lighter just by being there. My personal well-wisher podcast, my light in the darkest days, and one of the strongest women I know.",
+"I hope this year brings you all the little things that make your heart happy, You deserve so much love and happiness. ❤️",
+"— Star Ruby ⭐"];
+const VIDYA=[
+"Hey Sree!",
+"Many many happy returns of the day!!❤️",
+"You're one of the sweetest and purest souls I know..Keep your innocence and kindness alive all the time!!✨",
+"Hope you fulfill all your dreams and keep smiling like this always!!✨🥳",
+"— Vidya 🧞"];
+/* One envelope per person, in this order */
+const PEOPLE=[
+ {from:'Little Krish ❤️',c:'p0',msgs:LETTER},
+ {from:'Varshaa 😚',c:'p1',msgs:VARSHA},
+ {from:'Star Ruby ⭐',c:'p2',msgs:RUBY},
+ {from:'Vidya 🧞',c:'p3',msgs:VIDYA}];
 const CHAT=["Hey Sree 👋","I wrote something just for you...","Open it when you're ready 💌"];
 let skip=false;
 function p5(){
   floaters('#fx5',{n:12,items:['🌸','💗','✨','🌷']});
   const e=$('#env'); e.className='env'; e.hidden=true; e.style.display=''; e.disabled=false;
-  const c=$('#chat'); c.innerHTML=''; c.style.display=''; c.classList.remove('scroll'); skipFn=null; const h=$('#lhint'); h.style.display='none';
-  $('#letter').className='letter'; $('#letter').innerHTML=''; $('#toFinale').hidden=true; skip=false;
+  const c=$('#chat'); c.innerHTML=''; c.style.display=''; c.classList.remove('scroll'); skipFn=null; who=0; const h=$('#lhint'); h.style.display='none';
+  $('#letter').className='letter'; $('#letter').innerHTML=''; $('#toFinale').hidden=true; advance=null; skip=false;
   let t=500;
   CHAT.forEach(m=>{
     later(()=>{
@@ -386,37 +415,58 @@ function p5(){
       later(()=>{d.className='msg'; d.textContent=m},800);
     },t); t+=1800;
   });
-  later(()=>{e.hidden=false; h.style.display=''; h.textContent='Tap the envelope to open it'},t);
+  later(()=>{e.hidden=false; h.style.display=''; h.textContent='💌 From '+PEOPLE[0].from+' — tap the envelope to open it'},t);
 }
-let skipFn=null;
+let skipFn=null, who=0, advance=null;
 $('#env').onclick=function(){
   this.disabled=true; this.classList.add('open');
   later(()=>{
-    this.style.display='none'; const c=$('#chat'); c.innerHTML=''; c.classList.add('scroll');
-    $('#lhint').textContent='Tap the chat to skip ahead'; typeLetter();
+    this.style.display='none'; const c=$('#chat'); c.style.display=''; c.innerHTML=''; c.classList.add('scroll');
+    $('#lhint').textContent='Tap the chat to skip ahead'; typeLetter(who);
   },1300);
 };
-$('#chat').onclick=()=>{ if(skipFn){ const f=skipFn; skipFn=null; f(); } };
-/* The letter arrives as chat messages from Little Krish, one by one */
-function typeLetter(){
-  const c=$('#chat'); let i=0;
-  const bubble=k=>{const d=document.createElement('div'); d.className='msg'+(k===LETTER.length-1?' sig':''); d.textContent=LETTER[k]; c.appendChild(d); c.scrollTop=c.scrollHeight; return d};
+$('#chat').onclick=e=>{ if(skipFn){ e.stopPropagation(); const f=skipFn; skipFn=null; f(); } };
+/* Next envelope flies in (from alternating sides) */
+function flyIn(n){
+  who=n; advance=null; const c=$('#chat'); c.style.display='none'; c.innerHTML=''; c.classList.remove('scroll');
+  const e=$('#env'); e.className='env'; e.disabled=false; e.hidden=false; e.style.display='';
+  const h=$('#lhint'); h.style.display=''; h.textContent='💌 From '+PEOPLE[n].from+' — tap the envelope to open it';
+  if(!RM) e.animate([{transform:`translate(${n%2?'-':''}120vw,-60vh) rotate(${n%2?-40:40}deg) scale(.5)`,opacity:0},{transform:'translate(0,0) rotate(0) scale(1)',opacity:1}],
+    {duration:1100,easing:'cubic-bezier(.2,.9,.3,1.15)'}).onfinish=()=>{const r=e.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,['✨','💌','💖'],8)};
+}
+/* A person's letter arrives as chat messages, one by one */
+function typeLetter(idx){
+  const P=PEOPLE[idx], M=P.msgs, c=$('#chat'), last=idx===PEOPLE.length-1; let i=0;
+  const bubble=k=>{const d=document.createElement('div'); d.className='msg '+P.c+(k===M.length-1?' sig':''); d.textContent=M[k]; c.appendChild(d); c.scrollTop=c.scrollHeight; return d};
   const done=()=>{
-    skipFn=null; $('#lhint').style.display='none';
+    if(!last){
+      skipFn=null; const h=$('#lhint'); h.style.display=''; h.textContent='👆 Tap anywhere for the next envelope 💌';
+      advance=()=>{ advance=null; flyIn(idx+1) }; return;
+    }
+    skipFn=null; const h2=$('#lhint'); h2.style.display=''; h2.textContent='👆 Tap anywhere to continue 💖'; advance=()=>{ advance=null; go(6) };
     const b=$('#toFinale'); b.hidden=false; b.focus({preventScroll:true});
     burst(innerWidth/2,innerHeight*.75,['💖','✨','🌸'],14);
   };
-  skipFn=()=>{ timers.forEach(clearTimeout); timers=[]; c.innerHTML=''; LETTER.forEach((s,k)=>bubble(k)); done(); };
+  skipFn=()=>{ timers.forEach(clearTimeout); timers=[]; c.innerHTML=''; M.forEach((s,k)=>bubble(k)); done(); };
   (function step(){
-    if(i>=LETTER.length) return later(done,500);
+    if(i>=M.length) return later(done,500);
     if(RM) return skipFn();
     const k=i++, d=document.createElement('div'); d.className='msg dots'; d.innerHTML='<span></span><span></span><span></span>';
     c.appendChild(d); c.scrollTop=c.scrollHeight;
-    later(()=>{ d.remove(); bubble(k); later(step,300); }, Math.min(500+LETTER[k].length*7,2200));
+    later(()=>{ d.remove(); bubble(k); later(step,300); }, Math.min(500+M[k].length*7,2200));
   })();
 }
 function p6(){ floaters('#fx6',{n:30,confetti:true,items:['❤️','🌸','✨','💖','🌷']}) }
 $('#replay').onclick=()=>go(1);
+
+/* Tap anywhere: page 2 -> cake, and after each letter -> next envelope / finale */
+$('#p2').addEventListener('click',()=>{ if(current===2) go(3) });
+$('#p5').addEventListener('click',e=>{ if(advance && !e.target.closest('button')){ const a=advance; a(); } });
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button,[role=button]')){
+    if(current===2) go(3); else if(current===5&&advance){ e.preventDefault(); const a=advance; a(); }
+  }
+});
 
 go(1);
 </script>
