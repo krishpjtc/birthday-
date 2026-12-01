@@ -132,6 +132,7 @@ padding:1.4rem 1.3rem;text-align:left;font-family:var(--serif);font-weight:500;f
 .msg.p1{background:#e9d3ff}.msg.p1.sig{background:#d9bcff;color:#5a2a9a}
 .msg.p2{background:#fff1c2}.msg.p2.sig{background:#ffe08a;color:#8a5a00}
 .msg.p3{background:#d4f5e4}.msg.p3.sig{background:#a9ebc9;color:#146a45}
+.msg.p4{background:#d6ecff}.msg.p4.sig{background:#b5dcff;color:#1f5f99}
 /* P6 */
 .teddy{font-size:clamp(5rem,26vw,9rem);animation:wave 1.6s ease-in-out infinite;filter:drop-shadow(0 0 25px #ffb6dc)}
 @keyframes wave{25%{transform:rotate(-8deg) translateY(-6px)}75%{transform:rotate(8deg) translateY(-6px)}}
@@ -395,12 +396,19 @@ const VIDYA=[
 "You're one of the sweetest and purest souls I know..Keep your innocence and kindness alive all the time!!✨",
 "Hope you fulfill all your dreams and keep smiling like this always!!✨🥳",
 "— Vidya 🧞"];
+const RIZ=[
+"Hi Sree,",
+"It's been a year since we started talking, and there's just one thing I want you to remember: no matter what happens, or how others judge, misunderstand, or perceive you, never abandon yourself or dim your spark to fit into the outside world.",
+"I hope this year brings you endless happiness, beautiful experiences, and everything your heart wishes for. And most of all, I hope you find your soulmate — someone who loves you wholeheartedly, understands you deeply, and brings peace and calm to your beautiful soul.",
+"Always keep shining and never lose the beautiful person you are. ❤️",
+"— Rizzzzz"];
 /* One envelope per person, in this order */
 const PEOPLE=[
  {from:'Little Krish ❤️',c:'p0',msgs:LETTER},
  {from:'Varshaa 😚',c:'p1',msgs:VARSHA},
  {from:'Star Ruby ⭐',c:'p2',msgs:RUBY},
- {from:'Vidya 🧞',c:'p3',msgs:VIDYA}];
+ {from:'Vidya 🧞',c:'p3',msgs:VIDYA},
+ {from:'Rizzzzz ✨',c:'p4',msgs:RIZ}];
 const CHAT=["Hey Sree 👋","I wrote something just for you...","Open it when you're ready 💌"];
 let skip=false;
 function p5(){
